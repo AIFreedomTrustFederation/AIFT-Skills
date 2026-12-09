@@ -1,0 +1,3 @@
+# AIFT Skills agent contract
+
+Read AIFT-SKILLS.md and registry.json first. Import only approved upstream sources. Do not execute unreviewed skill scripts. No credentials, private prompts or sensitive data in GitHub. Do not call cloud APIs without explicit provider, data and spending authorization. Verify exact candidate SHA and file hashes; report actual test evidence and blockers to the existing Federation ledger. Independent review is required for changes; never represent a structural check as production, security or independent acceptance. Use PRs against main; do not force-push, bypass checks, or auto-merge.
