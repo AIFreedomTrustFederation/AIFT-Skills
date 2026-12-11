@@ -1,0 +1,44 @@
+name: AIFT Gemini upstream sync
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aift-gemini-sync
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Discover and validate upstream changes
+        run: |
+          python3 -B tools/gemini_registry.py sync
+          python3 -B tools/test_registry.py
+          python3 -B tools/gemini_registry.py validate
+      - name: Propose changes for independent review
+        env:
+          GH_TOKEN: ${{ secrets.AIFT_SKILLS_SYNC_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- registry.json licenses/google-gemini skills/gemini-api-dev skills/gemini-api-cli skills/gemini-live-api-dev skills/gemini-omni-flash-api skills/genie-4-live-world
+          if git diff --cached --quiet; then echo 'No upstream changes'; exit 0; fi
+          : "${GH_TOKEN:?Configure the repository-scoped AIFT_SKILLS_SYNC_TOKEN secret to open update PRs}"
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json headRefName,url --jq '.[] | select(.headRefName | startswith("automation/gemini-sync-")) | .url')
+          if [[ -n "$open" ]]; then printf 'Existing update PR:\n%s\n' "$open"; exit 0; fi
+          sha=$(python3 -c 'import json; print(json.load(open("registry.json"))["revision"])')
+          branch="automation/gemini-sync-${sha:0:12}-${GITHUB_RUN_ID}"
+          git config user.name 'AIFT Skills Sync'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git --hostname github.com
+          git switch -c "$branch"
+          git commit -m "chore(skills): propose Gemini upstream $sha"
+          git push origin "$branch"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "Gemini skills upstream update ${sha:0:12}" --body "Pinned upstream: $sha. Local structural and integrity checks passed. Independent source/security review required; no live API or production acceptance performed."
