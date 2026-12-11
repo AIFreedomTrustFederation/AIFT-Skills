@@ -42,6 +42,28 @@ class RegistryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Symlink licenses directory'):
                 r.validate(root)
 
+    def test_import_rejects_dangling_lock_before_writes(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d)/'src', Path(d)/'dst'
+            src.mkdir()
+            dst.mkdir()
+            outside = Path(d)/'missing.json'
+            (dst/r.LOCK).symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, 'Symlink registry lock file'):
+                r.import_tree(src, 'a'*40, dst)
+            self.assertFalse(outside.exists())
+            self.assertEqual(list(dst.iterdir()), [dst/r.LOCK])
+
+    def test_import_rejects_upstream_skills_symlink(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, dst, outside = (Path(d)/name for name in ('src', 'dst', 'outside'))
+            for folder in (src, dst, outside):
+                folder.mkdir()
+            (src/'skills').symlink_to(outside, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, 'Symlink upstream skills directory'):
+                r.import_tree(src, 'a'*40, dst)
+            self.assertEqual(list(dst.iterdir()), [])
+
     def test_symlink_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
