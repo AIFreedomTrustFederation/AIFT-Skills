@@ -78,6 +78,8 @@ def validate(root=ROOT):
 def import_tree(source, revision, root=ROOT):
     require(re.fullmatch(r'[a-f0-9]{40}', revision), 'Invalid source revision')
     require(not (root / 'skills').is_symlink() and not (root / 'licenses').is_symlink(), 'Symlink parent')
+    require(not (root / LOCK).is_symlink(), 'Symlink registry lock file')
+    require(not (source / 'skills').is_symlink(), 'Symlink upstream skills directory')
     existing = (root / LOCK).exists()
     if existing:
         validate(root)  # refuse to overwrite local changes, even on sync
