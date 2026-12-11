@@ -24,6 +24,24 @@ class RegistryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.import_tree(src, 'c'*40, dst)
 
+    def test_registry_lock_symlink_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            external = root / 'external.json'
+            external.write_text('{}')
+            (root / r.LOCK).symlink_to(external)
+            with self.assertRaisesRegex(ValueError, 'Invalid registry lock file'):
+                r.validate(root)
+
+    def test_license_parent_symlink_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            external = root / 'external'
+            external.mkdir()
+            (root / 'licenses').symlink_to(external, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, 'Symlink licenses directory'):
+                r.validate(root)
+
     def test_symlink_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

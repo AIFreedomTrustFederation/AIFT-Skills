@@ -58,7 +58,10 @@ def metadata(folder):
 
 
 def validate(root=ROOT):
-    data = json.loads((root / LOCK).read_text())
+    require(not (root / 'licenses').is_symlink(), 'Symlink licenses directory')
+    lock = root / LOCK
+    require(lock.is_file() and not lock.is_symlink(), 'Invalid registry lock file')
+    data = json.loads(lock.read_text())
     require(data['schema'] == 1 and data['upstream'] == UPSTREAM, 'Bad registry identity')
     require(re.fullmatch(r'[a-f0-9]{40}', data['revision']), 'Bad upstream revision')
     require(set(data['skills']) == set(NAMES) | {WRAPPER}, 'Unexpected registry entries')
