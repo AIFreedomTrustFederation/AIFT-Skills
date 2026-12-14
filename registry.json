@@ -1,0 +1,35 @@
+{
+  "license_files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "revision": "591e3bb346dc68f3fd373526fddee3f0340c18a0",
+  "schema": 1,
+  "skills": {
+    "federation-gemini": {
+      "SKILL.md": "4312450412a83138fa1e3640a70425ab89982b57ced62ab51cb29a28b0238b79",
+      "scripts/gemini_text.py": "98b09ba08c7566878f783e9e4a91ddb7444cf67d7e090b5ef1f1413ef315dad9"
+    },
+    "gemini-api-cli": {
+      "SKILL.md": "db4b364a5ed7e8c13d3ef5788d0274e8f602c0a509309fe9ddda95c4fb407b8a"
+    },
+    "gemini-api-dev": {
+      "SKILL.md": "acdb4165210243a865a4ed0a993172ffcbaf4546cc45f57dc078311297e6193b",
+      "references/migration.md": "9588882cb37af9c456bdbb1b92360d3530f4b1ea183fc02007f40eb42715f59f"
+    },
+    "gemini-live-api-dev": {
+      "SKILL.md": "fdb00ca636fa20d433e56d7d2c09b2bc7bd62e5c3d221c5ff54fb32360b8a983",
+      "references/migration.md": "037d9b75fdc8f75eccf9ab02160adaa8999d8c71a7bb500c01f09212c823730b"
+    },
+    "gemini-omni-flash-api": {
+      "SKILL.md": "17cb9a31b39125400126e2771269eda84bb7389419ea712f2d38fea93e7dabdd",
+      "scripts/upload_file.py": "9cf738db76e3849c813b2968655d41e6b245f4cdba9e9c8de8444f36135e0a72",
+      "scripts/video/generate_video.py": "820c6f5e59758a331b54387d034645663cbe882fce537a6e59fa75266325414a",
+      "scripts/video/inspect_video.py": "bc5352b51cd051c24965b3bca1e74d833cb6f28731323d525baf0fec600939e3",
+      "scripts/video/prep_video.py": "80e77de075fc997b51d2b1a17dcb329d7e36253ead8e265ad5262c61905085a5"
+    },
+    "genie-4-live-world": {
+      "SKILL.md": "6c382bb2c51a981c642425de00f653df7353d06cb714b3602d1939ff8231db11"
+    }
+  },
+  "upstream": "https://github.com/google-gemini/gemini-skills.git"
+}
