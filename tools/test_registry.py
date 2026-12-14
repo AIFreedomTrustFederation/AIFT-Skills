@@ -18,11 +18,31 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(r.validate(dst)['revision'], 'a'*40)
             r.import_tree(src, 'b'*40, dst)
             self.assertEqual(r.validate(dst)['revision'], 'b'*40)
-            (dst/'skills'/r.NAMES[0]/'SKILL.md').write_text('modified')
-            with self.assertRaises(ValueError):
+            tampered = dst/'skills'/r.NAMES[0]/'SKILL.md'
+            tampered.write_text(tampered.read_text() + 'modified\n')
+            with self.assertRaisesRegex(ValueError, 'Integrity mismatch'):
                 r.validate(dst)
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, 'Integrity mismatch'):
                 r.import_tree(src, 'c'*40, dst)
+
+    def test_oversized_notice_preserves_existing_import(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = Path(d)/'src', Path(d)/'dst'
+            for root, names in ((src, r.NAMES), (dst, (r.WRAPPER,))):
+                for name in names:
+                    folder = root/'skills'/name
+                    folder.mkdir(parents=True)
+                    (folder/'SKILL.md').write_text(f'---\nname: {name}\ndescription: Fixture\n---\nTest\n')
+            (src/'LICENSE').write_text('Apache License\nVersion 2.0\n')
+            (src/'NOTICE').write_text('original notice')
+            r.import_tree(src, 'a'*40, dst)
+            before = r.hashes(dst)
+            with (src/'NOTICE').open('wb') as notice:
+                notice.truncate(8 * 1024 * 1024 + 1)
+            with self.assertRaisesRegex(ValueError, 'File exceeds 8 MiB'):
+                r.import_tree(src, 'b'*40, dst)
+            self.assertEqual(r.hashes(dst), before)
+            self.assertEqual(r.validate(dst)['revision'], 'a'*40)
 
     def test_registry_lock_symlink_rejected(self):
         with tempfile.TemporaryDirectory() as d:

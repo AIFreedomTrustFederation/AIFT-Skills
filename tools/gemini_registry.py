@@ -98,11 +98,13 @@ def import_tree(source, revision, root=ROOT):
     wrapper_hash = hashes(wrapper)
     license_file = source / 'LICENSE'
     require(license_file.is_file() and not license_file.is_symlink(), 'Missing regular upstream LICENSE')
+    require(license_file.stat().st_size <= 8 * 1024 * 1024, 'Upstream LICENSE exceeds 8 MiB')
     require('Apache License' in license_file.read_text() and 'Version 2.0' in license_file.read_text(),
             'Upstream license changed; review manually')
     notices = [p for p in source.iterdir() if p.name.upper().startswith(('NOTICE', 'COPYING', 'LICENSE'))]
     for p in notices:
         require(p.is_file() and not p.is_symlink(), f'Invalid license/notice: {p}')
+        require(p.stat().st_size <= 8 * 1024 * 1024, f'File exceeds 8 MiB: {p}')
     dest = root / LICENSE_DIR
     if dest.exists():
         shutil.rmtree(dest)
