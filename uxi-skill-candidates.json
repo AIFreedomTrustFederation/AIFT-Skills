@@ -1,0 +1,47 @@
+{
+  "schema": "aift.skills.uxi-candidate-fragment.v1",
+  "status": "not-admitted",
+  "policy": {
+    "automaticInstall": false,
+    "automaticExecution": false,
+    "productionAuthorized": false
+  },
+  "skills": {
+    "federation-uxi-accessibility-audit": {
+      "path": "skills/federation-uxi-accessibility-audit/SKILL.md",
+      "sha256": "0ea5141d4e37177c501b880313b73dbc2f10da83a01397a4b75f44ef1ab3cfff",
+      "mode": "reference-only",
+      "origin": "federation-original-candidate"
+    },
+    "federation-uxi-design-to-code-review": {
+      "path": "skills/federation-uxi-design-to-code-review/SKILL.md",
+      "sha256": "459fc069f49453cff30cc7225dfb51552972d7423f986aad71267f1e517b76f4",
+      "mode": "reference-only",
+      "origin": "federation-original-candidate"
+    },
+    "federation-uxi-dream-bigger": {
+      "path": "skills/federation-uxi-dream-bigger/SKILL.md",
+      "sha256": "edf8567e9556d250a4428c84a17f6d2c9a64cc5b2335c6fcdaf3d744940e0906",
+      "mode": "reference-only",
+      "origin": "federation-original-candidate"
+    },
+    "federation-uxi-responsive-design": {
+      "path": "skills/federation-uxi-responsive-design/SKILL.md",
+      "sha256": "9bc40cdeb734efc150462349721ecc81d6dc3be598038110d3b8bfdf4ff459b7",
+      "mode": "reference-only",
+      "origin": "federation-original-candidate"
+    },
+    "federation-uxi-token-parity": {
+      "path": "skills/federation-uxi-token-parity/SKILL.md",
+      "sha256": "6d641d1308ad51ad8519be03d0718376ce4d057bd3391c2b9336132f75773db0",
+      "mode": "reference-only",
+      "origin": "federation-original-candidate"
+    },
+    "federation-uxi-visual-critique": {
+      "path": "skills/federation-uxi-visual-critique/SKILL.md",
+      "sha256": "82ad8057af99a4a23d4014b4f396f8450064fa7f6f1b954ad6808855ac72b468",
+      "mode": "reference-only",
+      "origin": "federation-original-candidate"
+    }
+  }
+}
